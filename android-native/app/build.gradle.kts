@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -14,8 +16,9 @@ android {
         applicationId = "ir.aamoza.wordgame"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.1.0-native"
+        // versionCode must always grow: previous delivered builds went up to versionCode 8 (v1.0.2).
+        versionCode = 9
+        versionName = "1.1.0"
 
         buildConfigField("String", "TAPSELL_APP_KEY", "\"bhcnietoggiogcmdtfbinleflqjmfmaksmjqnpntkekmrqtkgejrtjbtlmkdtgtlamqikf\"")
         buildConfigField("String", "TAPSELL_REWARDED_ZONE_ID", "\"6b1bde4eda8c833898316d03\"")
@@ -33,6 +36,29 @@ android {
             enableV1Signing = true
             enableV2Signing = true
         }
+
+        // Release signing: one stable keystore that NEVER changes between builds, so Android
+        // accepts every update as an in-place upgrade (INSTALL_FAILED_UPDATE_INCOMPATIBLE fix).
+        // The keystore itself stays out of the repository (gitignored) — provide it locally as
+        // android-native/release-signing.keystore together with keystore.properties:
+        //   storeFile=release-signing.keystore
+        //   storePassword=...
+        //   keyAlias=aamoza_release
+        //   keyPassword=...
+        val keystoreProps = rootProject.file("keystore.properties")
+        if (keystoreProps.exists()) {
+            val props = Properties().apply {
+                keystoreProps.inputStream().use { stream -> load(stream) }
+            }
+            create("release") {
+                enableV1Signing = true
+                enableV2Signing = true
+                storeFile = rootProject.file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -49,6 +75,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (signingConfigs.findByName("release") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             buildConfigField("boolean", "ALLOW_PREVIEW_PURCHASE", "false")
             buildConfigField("String", "STORE_FLAVOR", "\"bazaar\"")
             buildConfigField("String", "TAPSELL_APP_KEY", "\"bhcnietoggiogcmdtfbinleflqjmfmaksmjqnpntkekmrqtkgejrtjbtlmkdtgtlamqikf\"")

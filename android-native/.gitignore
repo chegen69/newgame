@@ -10,3 +10,7 @@ captures/
 *.aab
 *.keystore
 *.jks
+
+# Release signing secrets (local only, never commit)
+keystore.properties
+release-signing.keystore

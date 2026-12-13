@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import ir.aamoza.wordgame.AppContainer
 import ir.aamoza.wordgame.data.repository.HintExecutionResult
 import ir.aamoza.wordgame.data.repository.RewardedAdClaimOutcome
-import ir.aamoza.wordgame.domain.engine.CrosswordMode
+import ir.aamoza.wordgame.domain.model.CrosswordMode
 import ir.aamoza.wordgame.domain.engine.PersianText
 import ir.aamoza.wordgame.domain.engine.WordEvaluator
 import ir.aamoza.wordgame.domain.model.ActivePuzzleProgress

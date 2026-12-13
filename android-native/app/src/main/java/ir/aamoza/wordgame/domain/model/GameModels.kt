@@ -109,7 +109,7 @@ data class AudioSettings(
     val sfxEnabled: Boolean = true,
     val sfxVolume: Float = 0.70f,
     val hapticsEnabled: Boolean = true,
-    val boardMode: BoardDisplayMode = BoardDisplayMode.CROSSWORD,
+    val boardMode: BoardDisplayMode = BoardDisplayMode.ROWS,
 )
 
 data class MetaProgressionState(

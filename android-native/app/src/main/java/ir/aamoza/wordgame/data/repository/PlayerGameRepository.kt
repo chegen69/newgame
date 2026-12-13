@@ -2,7 +2,7 @@ package ir.aamoza.wordgame.data.repository
 
 import androidx.room.withTransaction
 import ir.aamoza.wordgame.domain.engine.CrosswordLayoutEngine
-import ir.aamoza.wordgame.domain.engine.CrosswordMode
+import ir.aamoza.wordgame.domain.model.CrosswordMode
 import ir.aamoza.wordgame.domain.engine.LevelRepository
 import ir.aamoza.wordgame.domain.engine.PersianText
 import ir.aamoza.wordgame.domain.model.ActivePuzzleProgress

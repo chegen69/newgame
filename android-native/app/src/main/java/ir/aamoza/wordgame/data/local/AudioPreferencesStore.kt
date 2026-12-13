@@ -46,10 +46,11 @@ class AudioPreferencesStore(private val context: Context) {
 
     val audioSettingsFlow: Flow<AudioSettings> = context.aamozaDataStore.data.map { prefs ->
         val rawMode = prefs[Keys.BOARD_MODE]
-        val boardMode = if (rawMode == BoardDisplayMode.ROWS.name) {
-            BoardDisplayMode.ROWS
-        } else {
+        // Default is the separated-ROWS board; an explicitly stored CROSSWORD choice is honored.
+        val boardMode = if (rawMode == BoardDisplayMode.CROSSWORD.name) {
             BoardDisplayMode.CROSSWORD
+        } else {
+            BoardDisplayMode.ROWS
         }
         AudioSettings(
             musicEnabled = prefs[Keys.MUSIC_ENABLED] ?: true,

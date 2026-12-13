@@ -23,6 +23,20 @@
    ./gradlew assembleRelease
    ```
 
+## امضای نسخه انتشار (خیلی مهم برای آپدیت‌پذیری)
+هر نسخه‌ای که می‌سازید باید با **یک Keystore ثابت و همیشه یکسان** امضا شود؛ اگر امضا عوض شود، اندروید اجازه نصب آپدیت روی نسخه قبلی را نمی‌دهد (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) و کاربر مجبور است اول نسخه قبلی را پاک کند.
+
+1. فایل `keystore.properties.example` را به `keystore.properties` کپی کنید و مقادیر واقعی را بنویسید:
+   ```properties
+   storeFile=release-signing.keystore
+   storePassword=...
+   keyAlias=aamoza_release
+   keyPassword=...
+   ```
+2. فایل Keystore (`release-signing.keystore`) را کنار همین فایل بگذارید؛ هر دو در `.gitignore` هستند و هرگز به مخزن پوشش داده نمی‌شوند.
+3. اگر `keystore.properties` وجود نداشته باشد، خروجی Release بدون امضا ساخته می‌شود (فقط برای تست داخلی).
+4. `versionCode` همیشه باید **بزرگ‌تر از نسخه قبلی نصب‌شده** باشد؛ آخرین نسخه منتشرشده: `versionCode 9` / `versionName 1.1.0`.
+
 ## وضعیت تبلیغ ویدیویی جایزه‌دار (Tapsell Plus)
 ساختار اتصال تپسل پلاس همراه با کنترل سقف روزانه (`۱۰` بار در روز)، کلید یک‌بارمصرف نشست و `۲۵` سکه پاداش تاییدشده در فایل زیر پیاده‌سازی شده است:
 `app/src/main/java/ir/aamoza/wordgame/data/repository/RewardedAdRepository.kt`
